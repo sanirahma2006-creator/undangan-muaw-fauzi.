@@ -1,0 +1,2 @@
+Nama Tamu,Link Undangan
+Bapak/Ibu Keluarga,=HYPERLINK("https://domain-kamu.com/?to="&ENCODEURL(A2),"Buka Undangan")
