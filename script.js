@@ -1,171 +1,577 @@
+
+// ======================================
+// 1. NAMA TAMU UNDANGAN OTOMATIS
+// ======================================
+
 const params = new URLSearchParams(window.location.search);
 const guest = params.get("to");
+
 const guestName = document.getElementById("guestName");
-if (guest) guestName.textContent = guest.replace(/\+/g, " ");
 
-const cover = document.getElementById("cover");
-const invitation = document.getElementById("invitation");
-const music = document.getElementById("weddingMusic");
-const musicToggle = document.getElementById("musicToggle");
-
-document.getElementById("openInvitation").addEventListener("click", () => {
-  cover.classList.add("hidden");
-  invitation.classList.remove("hidden");
-  music.play().then(() => musicToggle.textContent = "♫").catch(() => {});
-  window.scrollTo(0, 0);
-});
-musicToggle.addEventListener("click", () => {
-  if (music.paused) {
-    music.play().then(() => musicToggle.textContent = "♫").catch(() => {});
-  } else {
-    music.pause();
-    musicToggle.textContent = "Ⅱ";
-  }
-});
-
-document.querySelectorAll(".copy-btn").forEach(button => {
-  button.addEventListener("click", async () => {
-    try {
-      await navigator.clipboard.writeText(button.dataset.copy);
-      const old = button.textContent;
-      button.textContent = "Tersalin ✓";
-      setTimeout(() => button.textContent = old, 1600);
-    } catch {
-      alert("Silakan salin nomor secara manual.");
-    }
-  });
-});
-
-// Demo ucapan: tersimpan sementara di browser pengunjung.
-const wishForm = document.getElementById("wishForm");
-const wishList = document.getElementById("wishList");
-wishForm.addEventListener("submit", event => {
-  event.preventDefault();
-  const name = document.getElementById("wishName").value.trim();
-  const message = document.getElementById("wishMessage").value.trim();
-  const item = document.createElement("div");
-  item.className = "wish";
-  const strong = document.createElement("strong");
-  strong.textContent = name;
-  const paragraph = document.createElement("p");
-  paragraph.textContent = message;
-  item.append(strong, paragraph);
-  wishList.prepend(item);
-  wishForm.reset();
-});
-
-
-const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzcOnjKrj2OhnEd6VX_UQyNt1oG0zqUL7pkdytc91DqrUXGrn0IYpPH-jTRzVLmAelIdw/exec";
-
-// Elemen ucapan
-const wishform = document.getElementById("wishForm");
-const wishlist = document.getElementById("wishList");
-
-// Membuat tempat pengiriman tersembunyi
-const iframe = document.createElement("iframe");
-iframe.name = "wishFrame";
-iframe.style.display = "none";
-document.body.appendChild(iframe);
-
-// Membaca semua ucapan dari Google Sheets
-function loadWishes() {
-  const callbackName = "showWeddingWishes";
-
-  window[callbackName] = function(data) {
-    wishList.replaceChildren();
-
-    data.forEach(item => {
-      const box = document.createElement("div");
-      box.className = "wish";
-
-      const name = document.createElement("strong");
-      name.textContent = item.name;
-
-      const message = document.createElement("p");
-      message.textContent = item.message;
-
-      const date = document.createElement("small");
-      date.textContent = item.date;
-
-      box.append(name, message, date);
-      wishList.appendChild(box);
-    });
-  };
-
-  const oldScript = document.getElementById("wishLoader");
-  if (oldScript) oldScript.remove();
-
-  const script = document.createElement("script");
-  script.id = "wishLoader";
-  script.src = GOOGLE_SCRIPT_URL +
-    "?callback=" + callbackName +
-    "&t=" + Date.now();
-
-  document.body.appendChild(script);
+if (guest && guest.trim() !== "") {
+  guestName.textContent = guest.replace(/\+/g, " ").trim();
+} else {
+  guestName.textContent = "Tamu Undangan";
 }
 
-// Mengirim ucapan
-wishForm.addEventListener("submit", function(e) {
-  e.preventDefault();
 
-  const name = document.getElementById("wishName").value.trim();
-  const message = document.getElementById("wishMessage").value.trim();
+// ======================================
+// 2. BUKA UNDANGAN
+// ======================================
 
-  if (!name || !message) return;
+const openButton = document.getElementById("openInvitation");
+const cover = document.getElementById("cover");
+const invitation = document.getElementById("invitation");
 
-  if (name.length > 60 || message.length > 500) {
-    alert("Nama maksimal 60 karakter dan ucapan maksimal 500 karakter.");
+openButton.addEventListener("click", function () {
+
+  cover.classList.add("opening");
+
+  setTimeout(function () {
+
+    cover.style.display = "none";
+    invitation.classList.remove("hidden");
+
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth"
+    });
+
+    initReveal();
+
+  }, 1100);
+
+});
+
+
+// ======================================
+// 3. SWIPE DOWN
+// ======================================
+
+const swipeDown = document.querySelector(".swipe-down");
+
+if (swipeDown) {
+
+  swipeDown.addEventListener("click", function () {
+
+    document.querySelector(".quote-section").scrollIntoView({
+      behavior: "smooth"
+    });
+
+  });
+
+  swipeDown.style.cursor = "pointer";
+
+}
+
+
+// ======================================
+// 4. COUNTDOWN PERNIKAHAN
+// ======================================
+
+// Tanggal: 10 Januari 2027
+// Jam: 10.00 WIB
+
+const weddingDate = new Date("2027-01-10T10:00:00+07:00").getTime();
+
+function updateCountdown() {
+
+  const now = Date.now();
+  const distance = weddingDate - now;
+
+  const days = document.getElementById("days");
+  const hours = document.getElementById("hours");
+  const minutes = document.getElementById("minutes");
+  const seconds = document.getElementById("seconds");
+
+  if (distance <= 0) {
+
+    days.textContent = "00";
+    hours.textContent = "00";
+    minutes.textContent = "00";
+    seconds.textContent = "00";
+
     return;
   }
 
-  const submitButton = wishForm.querySelector("button[type='submit']");
-  submitButton.disabled = true;
-  submitButton.textContent = "Mengirim...";
+  const d = Math.floor(distance / (1000 * 60 * 60 * 24));
+  const h = Math.floor((distance / (1000 * 60 * 60)) % 24);
+  const m = Math.floor((distance / (1000 * 60)) % 60);
+  const s = Math.floor((distance / 1000) % 60);
 
-  const form = document.createElement("form");
-  form.method = "POST";
-  form.action = GOOGLE_SCRIPT_URL;
-  form.target = "wishFrame";
+  days.textContent = String(d).padStart(2, "0");
+  hours.textContent = String(h).padStart(2, "0");
+  minutes.textContent = String(m).padStart(2, "0");
+  seconds.textContent = String(s).padStart(2, "0");
 
-  [
-    ["name", name],
-    ["message", message]
-  ].forEach(([key, value]) => {
-    const input = document.createElement("input");
-    input.type = "hidden";
-    input.name = key;
-    input.value = value;
-    form.appendChild(input);
-  });
+}
 
-  document.body.appendChild(form);
-  form.submit();
-  form.remove();
+updateCountdown();
 
-  setTimeout(() => {
-    loadWishes();
-    wishForm.reset();
-    submitButton.disabled = false;
-    submitButton.textContent = "Kirim Ucapan";
-    alert("Terima kasih! Ucapan sudah dikirim.");
-  }, 2500);
+setInterval(updateCountdown, 1000);
+
+
+// ======================================
+// 5. MUSIK UNDANGAN
+// ======================================
+
+const music = document.getElementById("weddingMusic");
+const musicButton = document.getElementById("musicToggle");
+
+let isPlaying = false;
+
+musicButton.addEventListener("click", function () {
+
+  if (isPlaying) {
+
+    music.pause();
+
+    musicButton.classList.remove("playing");
+    musicButton.setAttribute("aria-label", "Putar musik");
+
+    isPlaying = false;
+
+  } else {
+
+    music.play().then(function () {
+
+      musicButton.classList.add("playing");
+      musicButton.setAttribute("aria-label", "Jeda musik");
+
+      isPlaying = true;
+
+    }).catch(function (error) {
+
+      console.log("Musik tidak dapat diputar:", error);
+
+    });
+
+  }
+
 });
 
-// Tampilkan ucapan ketika halaman dibuka
-loadWishes();
 
-const reveals = document.querySelectorAll(".reveal");
+// ======================================
+// 6. COPY NOMOR REKENING
+// ======================================
 
-const revealObserver = new IntersectionObserver((entries) => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add("active");
+function copyText(text) {
+
+  navigator.clipboard.writeText(text)
+    .then(function () {
+
+      alert("Nomor rekening berhasil disalin!");
+
+    })
+    .catch(function () {
+
+      alert("Tidak dapat menyalin nomor rekening.");
+
+    });
+
+}
+
+
+// ======================================
+// 7. COPY ALAMAT KADO
+// ======================================
+
+function copyAddress() {
+
+  const address = document.getElementById("giftAddress");
+
+  const text = address.innerText
+    .replace(/\n/g, "\n");
+
+  navigator.clipboard.writeText(text)
+    .then(function () {
+
+      alert("Alamat kado berhasil disalin!");
+
+    })
+    .catch(function () {
+
+      alert("Tidak dapat menyalin alamat.");
+
+    });
+
+}
+
+
+// ======================================
+// 8. ANIMASI SAAT SCROLL
+// ======================================
+
+let revealObserver;
+
+function initReveal() {
+
+  const elements = document.querySelectorAll(".reveal");
+
+  if (revealObserver) {
+    revealObserver.disconnect();
+  }
+
+  revealObserver = new IntersectionObserver(function (entries) {
+
+    entries.forEach(function (entry) {
+
+      if (entry.isIntersecting) {
+
+        entry.target.classList.add("active");
+
+      }
+
+    });
+
+  }, {
+    threshold: 0.15
+  });
+
+  elements.forEach(function (element) {
+
+    revealObserver.observe(element);
+
+  });
+
+}
+
+
+// ======================================
+// 9. GOOGLE APPS SCRIPT
+// ======================================
+
+// GANTI dengan URL Web App Google Apps Script
+// setelah Apps Script selesai di-deploy.
+
+const scriptURL = "https://script.google.com/macros/s/AKfycbzbzFXllApKSBTXKa_30lgGFkaSpDYqQKp_o5PLCyRjG8mYyyRdW89U_CC3c3h_Y6q5/exec";
+
+
+// ======================================
+// 10. MENGIRIM UCAPAN & DOA
+// ======================================
+
+const rsvpForm = document.getElementById("rsvpForm");
+const submitBtn = document.getElementById("submitBtn");
+
+rsvpForm.addEventListener("submit", async function (event) {
+
+  event.preventDefault();
+
+  const nama = document.getElementById("nama").value.trim();
+  const ucapan = document.getElementById("ucapan").value.trim();
+
+  const kehadiran = document.querySelector(
+    'input[name="kehadiran"]:checked'
+  );
+
+  if (!nama || !ucapan || !kehadiran) {
+
+    alert("Silakan lengkapi semua data terlebih dahulu.");
+
+    return;
+
+  }
+
+  if (
+    !scriptURL.startsWith("https://script.google.com/") ||
+    scriptURL.includes("MASUKKAN_URL")
+  ) {S
+
+    alert("URL Google Apps Script belum dimasukkan.");
+
+    return;
+
+  }
+
+  const data = {
+
+    nama: nama,
+    kehadiran: kehadiran.value,
+    ucapan: ucapan
+
+  };
+
+  submitBtn.disabled = true;
+  submitBtn.textContent = "Mengirim...";
+
+  try {
+
+    const response = await fetch(scriptURL, {
+
+      method: "POST",
+
+      body: new URLSearchParams(data)
+
+    });
+
+    if (!response.ok) {
+      throw new Error("Gagal mengirim ucapan.");
     }
-  });
-}, {
-  threshold: 0.15
+
+    const result = await response.json();
+
+    if (result.success === false) {
+      throw new Error(result.message || "Pengiriman gagal.");
+    }
+
+    alert("Terima kasih! Ucapan dan doa berhasil dikirim.");
+
+    rsvpForm.reset();
+
+    loadUcapan();
+
+  } catch (error) {
+
+    console.error(error);
+
+    alert(
+      "Ucapan belum berhasil dikirim. Silakan coba kembali."
+    );
+
+  } finally {
+
+    submitBtn.disabled = false;
+    submitBtn.textContent = "Kirim Ucapan";
+
+  }
+
 });
 
-reveals.forEach(element => {
-  revealObserver.observe(element);
+
+// ======================================
+// 11. MENAMPILKAN UCAPAN DARI GOOGLE SHEETS
+// ======================================
+
+async function loadUcapan() {
+
+  const daftarUcapan = document.getElementById("daftarUcapan");
+  const jumlahUcapan = document.getElementById("jumlahUcapan");
+
+  if (
+    !scriptURL.startsWith("https://script.google.com/") ||
+    scriptURL.includes("MASUKKAN_URL")
+  ) {
+
+    jumlahUcapan.textContent = "Hubungkan Google Apps Script untuk melihat ucapan.";
+
+    return;
+
+  }
+
+  try {
+
+    const response = await fetch(scriptURL);
+
+    if (!response.ok) {
+      throw new Error("Gagal mengambil data.");
+    }
+
+    const data = await response.json();
+
+    daftarUcapan.innerHTML = "";
+
+    jumlahUcapan.textContent =
+      data.length + " ucapan dan doa";
+
+    if (!data.length) {
+
+      daftarUcapan.textContent = "Belum ada ucapan.";
+
+      return;
+
+    }
+
+    data.slice().reverse().forEach(function (item) {
+
+      const card = document.createElement("div");
+      card.className = "ucapan-item";
+
+      const name = document.createElement("h4");
+      name.textContent = item.nama || "Tamu Undangan";
+
+      const attendance = document.createElement("small");
+      attendance.textContent =
+        "Konfirmasi: " + (item.kehadiran || "-");
+
+      const message = document.createElement("p");
+      message.textContent = item.ucapan || "";
+
+      card.appendChild(name);
+      card.appendChild(attendance);
+      card.appendChild(message);
+
+      daftarUcapan.appendChild(card);
+
+    });
+
+  } catch (error) {
+
+    console.error(error);
+
+    jumlahUcapan.textContent =
+      "Ucapan belum dapat dimuat. Silakan coba lagi.";
+
+  }
+
+}
+
+
+// ======================================
+// 12. LOAD UCAPAN SAAT UNDANGAN DIBUKA
+// ======================================
+
+loadUcapan();
+
+
+/* =================================
+   ANIMASI SEMUA TEKS
+================================= */
+
+function initAllTextAnimation() {
+
+  const allTexts = document.querySelectorAll(`
+    h1, h2, h3, h4,
+    p, span, small,
+    .eyebrow,
+    .section-title,
+    .script-title,
+    .countdown-item,
+    .story-item,
+    .event-card,
+    .gift-card,
+    .closing-section
+  `);
+
+  const observer = new IntersectionObserver(
+    function(entries) {
+
+      entries.forEach(function(entry) {
+
+        if (entry.isIntersecting) {
+
+          entry.target.classList.add("show");
+
+          observer.unobserve(entry.target);
+
+        }
+
+      });
+
+    },
+    {
+      threshold: 0.1
+    }
+  );
+
+  allTexts.forEach(function(element) {
+
+    // Jangan menganimasikan elemen di dalam cover
+    if (element.closest(".cover")) return;
+
+    // Hindari elemen yang sudah diproses
+    if (element.classList.contains("text-animate")) return;
+
+    element.classList.add("text-animate");
+
+    observer.observe(element);
+
+  });
+
+}
+
+// Jalankan saat halaman selesai dimuat
+document.addEventListener("DOMContentLoaded", function() {
+
+  initAllTextAnimation();
+
+});
+
+/* =================================
+   ANIMASI SEMUA FOTO
+================================= */
+
+function initAllImageAnimation() {
+
+  const allImages = document.querySelectorAll(`
+    img,
+    .hero-image,
+    .person,
+    .event-card
+  `);
+
+  const imageObserver = new IntersectionObserver(
+    function(entries) {
+
+      entries.forEach(function(entry) {
+
+        if (entry.isIntersecting) {
+
+          entry.target.classList.add("show");
+
+          imageObserver.unobserve(entry.target);
+
+        }
+
+      });
+
+    },
+    {
+      threshold: 0.1
+    }
+  );
+
+  allImages.forEach(function(element) {
+
+    // Foto cover tidak ikut dianimasikan
+    if (element.closest(".cover")) return;
+
+    if (element.classList.contains("image-animate")) return;
+
+    element.classList.add("image-animate");
+
+    imageObserver.observe(element);
+
+  });
+
+}
+
+document.addEventListener("DOMContentLoaded", function() {
+
+  initAllImageAnimation();
+
+});
+openInvitation.addEventListener("click", function () {
+    cover.style.display = "none";
+    invitation.style.display = "block";
+
+    // Memutar musik setelah undangan dibuka
+    weddingMusic.play()
+        .then(() => {
+            isPlaying = true;
+            musicToggle.innerHTML = "❚❚";
+        })
+        .catch(error => {
+            console.log("Musik gagal diputar:", error);
+        });
+});
+
+/* =================================
+   NAMA TAMU OTOMATIS
+================================= */
+
+document.addEventListener("DOMContentLoaded", function() {
+
+  const params = new URLSearchParams(window.location.search);
+
+  const namaTamu = params.get("to");
+
+  const guestName = document.getElementById("guestName");
+
+  if (namaTamu && guestName) {
+
+    guestName.textContent = namaTamu.trim();
+
+  }
+
 });

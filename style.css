@@ -1,76 +1,933 @@
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#f8f1f1;color:#4c2633;font-family:Poppins,sans-serif;font-weight:300}img{display:block;max-width:100%;object-fit:cover}.hidden{display:none!important}
+
+/* ================================
+   IMPORT & RESET
+================================ */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: #fffaf8;
+  color: #4b2633;
+  overflow-x: hidden;
+}
+
+:root {
+  --burgundy: #641d35;
+  --dark-burgundy: #421426;
+  --pink: #e9c5ce;
+  --soft-pink: #f8e9ed;
+  --cream: #fffaf5;
+  --gold: #c6a36a;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.section {
+  padding: 90px 20px;
+  text-align: center;
+}
+
+/* ================================
+   COVER / HALAMAN PEMBUKA
+================================ */
+
 .cover {
   min-height: 100vh;
-  padding: 55px 20px 45px;
+  min-height: 100svh;
+  background:
+    linear-gradient(rgba(66, 20, 38, 0.88),
+    rgba(66, 20, 38, 0.92)),
+    url("images/fotocouple.jpeg") center/cover;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
   text-align: center;
+  padding: 35px 20px;
+  position: relative;
+  overflow: hidden;
+}
+
+.cover::before,
+.cover::after {
+  content: "";
+  position: absolute;
+  width: 180px;
+  height: 180px;
+  border: 1px solid rgba(226, 192, 145, 0.5);
+  border-radius: 50%;
+}
+
+.cover::before {
+  top: -90px;
+  left: -70px;
+}
+
+.cover::after {
+  bottom: -90px;
+  right: -70px;
+}
+
+.cover-flower {
+  position: absolute;
+  color: var(--gold);
+  font-size: 75px;
+  opacity: 0.6;
+}
+
+.flower-one {
+  top: 35px;
+  left: 25px;
+  animation: floating 5s infinite ease-in-out;
+}
+
+.flower-two {
+  bottom: 35px;
+  right: 25px;
+  animation: floating 5s infinite ease-in-out reverse;
+}
+
+.eyebrow {
+  font-size: 11px;
+  letter-spacing: 4px;
+  color: var(--gold);
+  margin-bottom: 18px;
+}
+
+.cover-names {
+  font-family: 'Great Vibes', cursive;
+  font-size: clamp(55px, 10vw, 90px);
+  font-weight: 400;
+  margin: 15px 0;
+}
+
+.cover-names span,
+.script-title span {
+  color: var(--gold);
+}
+
+.cover-date {
+  letter-spacing: 3px;
+  font-size: 13px;
+  margin-bottom: 40px;
+}
+
+.guest-label {
+  font-size: 12px;
+  margin-bottom: 8px;
+}
+
+#guestName {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 28px;
+  margin-bottom: 15px;
+}
+
+.cover-note {
+  max-width: 400px;
+  font-size: 12px;
+  line-height: 2;
+  color: #f3e1e6;
+  margin-bottom: 30px;
+}
+
+.primary-btn {
+  padding: 14px 30px;
+  border: 1px solid var(--gold);
+  background: var(--gold);
+  color: white;
+  border-radius: 30px;
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+
+.primary-btn:hover {
+  background: transparent;
+  color: var(--gold);
+}
+
+/* ================================
+   ANIMASI PEMBUKA
+================================ */
+
+.cover.opening {
+  animation: coverOut 1.2s forwards;
+}
+
+@keyframes coverOut {
+  to {
+    opacity: 0;
+    transform: translateY(-100%);
+    visibility: hidden;
+  }
+}
+
+@keyframes floating {
+  0%, 100% {
+    transform: translateY(0) rotate(0);
+  }
+  50% {
+    transform: translateY(-15px) rotate(10deg);
+  }
+}
+
+/* ================================
+   NAVBAR
+================================ */
+
+.topbar {
+  width: 100%;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+  padding: 15px 25px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(66, 20, 38, 0.92);
+  backdrop-filter: blur(10px);
+}
+
+.topbar a {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 24px;
+  color: white;
+  text-decoration: none;
+}
+
+.topbar a span {
+  color: var(--gold);
+}
+
+#musicToggle {
+  border: 1px solid var(--gold);
+  background: transparent;
+  color: white;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  font-size: 20px;
+}
+
+#musicToggle.playing {
+  animation: musicSpin 4s linear infinite;
+}
+
+@keyframes musicSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ================================
+   HERO
+================================ */
+
+.hero {
+  min-height: 100vh;
+  min-height: 100svh;
+  background: linear-gradient(
+    180deg,
+    #fffaf8,
+    #f7e7eb
+  );
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  position: relative;
+  padding-top: 100px;
+}
+
+.script-title {
+  font-family: 'Great Vibes', cursive;
+  font-size: clamp(55px, 9vw, 85px);
+  font-weight: 400;
+  color: var(--burgundy);
+  margin: 15px 0;
+}
+
+.date-line {
+  font-size: 12px;
+  letter-spacing: 3px;
+  color: var(--gold);
+  margin-bottom: 30px;
+}
+
+.hero-image {
+  width: min(75%, 370px);
+  height: 430px;
+  border: 8px solid white;
+  outline: 1px solid var(--gold);
+  outline-offset: 5px;
   overflow: hidden;
+  border-radius: 180px 180px 15px 15px;
+  box-shadow: 0 15px 40px rgba(100, 29, 53, 0.25);
+  margin-bottom: 30px;
+}
 
+.hero-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.intro {
+  max-width: 550px;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 19px;
+  line-height: 1.8;
+  font-style: italic;
+}
+
+.small {
+  font-size: 11px;
+  color: #98727e;
+  margin-top: 12px;
+}
+
+/* SWIPE DOWN */
+
+.swipe-down {
+  margin-top: 45px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  color: var(--burgundy);
+  font-size: 10px;
+  letter-spacing: 3px;
+  animation: swipeMove 1.5s infinite;
+}
+
+.swipe-arrow {
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--gold);
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: var(--burgundy);
+  font-size: 18px;
+}
+
+.swipe-arrow i {
+  font-style: normal;
+}
+
+.swipe-arrow i::before {
+  content: "⌄";
+}
+
+@keyframes swipeMove {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(10px);
+  }
+}
+
+/* ================================
+   QUOTE
+================================ */
+
+.quote-section {
+  background: var(--burgundy);
+  color: white;
+  padding: 100px 25px;
+}
+
+.quote-section h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 32px;
+  margin-bottom: 25px;
+  color: #f4dce3;
+}
+
+.quote-section > p:last-child {
+  max-width: 700px;
+  margin: auto;
+  font-size: 13px;
+  line-height: 2.2;
+  color: #f5e8eb;
+}
+
+/* ================================
+   COUPLE / MEMPELAI
+================================ */
+
+.couple-section {
+  background: var(--cream);
+}
+
+.section-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 40px;
+  color: var(--burgundy);
+  margin-bottom: 45px;
+}
+
+.person {
+  margin: 25px auto;
+  max-width: 350px;
+}
+
+.person img {
+  width: 230px;
+  height: 290px;
+  object-fit: cover;
+  border: 8px solid white;
+  outline: 1px solid var(--gold);
+  outline-offset: 5px;
+  border-radius: 150px 150px 10px 10px;
+  box-shadow: 0 15px 35px rgba(100, 29, 53, 0.25);
+  transition: 0.5s ease;
+}
+
+.person img:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 45px rgba(100, 29, 53, 0.35);
+}
+
+.person h3 {
+  font-family: 'Great Vibes', cursive;
+  color: var(--burgundy);
+  font-size: 43px;
+  font-weight: 400;
+  margin-top: 25px;
+}
+
+.person p {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 17px;
+  margin-top: 8px;
+}
+
+.ampersand {
+  font-family: 'Great Vibes', cursive;
+  font-size: 55px;
+  color: var(--gold);
+  margin: 15px;
+}
+
+/* ================================
+   COUNTDOWN
+================================ */
+
+.countdown-section {
+  min-height: 550px;
+  padding: 100px 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
   background:
-    linear-gradient(rgba(65, 15, 35, 0.58),
-                    rgba(65, 15, 35, 0.68)),
-    url("images/fotocouple.jpeg") center center / cover no-repeat;
-
+    linear-gradient(rgba(66, 20, 38, 0.88),
+    rgba(66, 20, 38, 0.9)),
+    url("images/fotocouple.jpeg") center/cover fixed;
   color: white;
 }
-.cover:before,.cover:after{content:"";position:absolute;width:260px;height:260px;border:1px solid #c99ba9;border-radius:50%;opacity:.5}
-.cover:before{top:-150px;left:-100px}
-.cover:after{bottom:-170px;right:-100px}
-.cover-flower{position:absolute;color:#b7798c;font-size:70px;opacity:.35}
-.flower-one{top:7%;right:8%}.flower-two{bottom:7%;left:8%}
-.eyebrow{font-size:10px;letter-spacing:3px;color:#9b6577}
-.cover-names,.script-title{font-family:"Great Vibes",cursive;font-weight:400;color:#742b45}
-.cover-names{font-size:clamp(48px,10vw,78px);margin:12px 0}.cover-names span,.script-title span{font-family:"Cormorant Garamond",serif;font-size:.7em;color:#b88998}.cover-date{letter-spacing:2px;font-size:12px}.cover-photo{width:180px;height:220px;border-radius:100px 100px 12px 12px;overflow:hidden;margin:18px auto;border:5px solid white;box-shadow:0 10px 30px #6b314022}.cover-photo img{width:100%;height:100%}
-.guest-label{font-size:12px;margin:8px 0 0}
-.cover h2{font-family:"Cormorant Garamond",serif;font-size:27px;margin:3px 0 8px}.cover-note{max-width:340px;font-size:12px;line-height:1.8}.primary-btn,.outline-btn{display:inline-block;border:0;text-decoration:none;cursor:pointer;border-radius:30px;padding:12px 24px;font:500 11px Poppins,sans-serif;letter-spacing:1px}
-.primary-btn{background:#742b45;color:white;box-shadow:0 7px 18px #742b4530}.outline-btn{border:1px solid #9b6577;color:#742b45;background:transparent}.section{padding:75px 22px;text-align:center;max-width:850px;margin:auto}.hero{padding-top:90px}.script-title{font-size:clamp(58px,12vw,92px);margin:12px 0}.date-line{letter-spacing:3px;font-size:11px}
-.hero-image{height:490px;max-width:60%;margin:29px auto;border-radius:220px 190px 8px 8px;overflow:hidden;border:8px solid white;/* Bayangan bingkai foto */
-  box-shadow: 0 15px 35px rgba(80, 20, 40, 0.35)}.hero-image img{width:100%;height:100%}
-.intro{font-family:"Cormorant Garamond",serif;font-size:23px;line-height:1.5;max-width:570px;margin:30px auto 5px}.small{font-size:10px;line-height:1.8;color:#987783}.quote-section{background:#6b263f;color:#fff;max-width:none;padding-left:max(25px,calc((100% - 650px)/2));padding-right:max(25px,calc((100% - 650px)/2))}.quote-section .eyebrow{color:#e9cbd4}.quote-section h2,.section-title{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:38px;margin:10px 0 20px}.quote-section p:not(.eyebrow){font-size:13px;line-height:2}.person{margin:35px auto;max-width:340px}
-.person img {
-  width: 210px;
-  height: 260px;
-  border-radius: 110px 110px 8px 8px;
+
+.countdown-content {
+  max-width: 700px;
+  width: 100%;
+}
+
+.countdown-subtitle {
+  font-size: 11px;
+  letter-spacing: 5px;
+  color: var(--gold);
+}
+
+.countdown-content h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(30px, 5vw, 45px);
+  margin: 20px 0;
+}
+
+.countdown-description {
+  font-size: 13px;
+  color: #ead5dc;
+}
+
+.countdown-names {
+  font-family: 'Great Vibes', cursive;
+  font-size: 45px;
+  font-weight: 400;
+  color: var(--gold);
+  margin: 15px 0 30px;
+}
+
+.countdown-box {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.countdown-item {
+  width: 95px;
+  height: 105px;
+  border: 1px solid rgba(218, 183, 130, 0.7);
+  background: rgba(255,255,255,0.08);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  border-radius: 8px;
+}
+
+.countdown-item span {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 37px;
+  color: var(--gold);
+}
+
+.countdown-item small {
+  font-size: 11px;
+  color: white;
+}
+
+.countdown-date {
+  font-size: 12px;
+  margin-top: 30px;
+  letter-spacing: 2px;
+}
+
+.countdown-quote {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 18px;
+  font-style: italic;
+  line-height: 1.8;
+  max-width: 450px;
+  margin: 25px auto 0;
+}
+
+/* ================================
+   EVENT
+================================ */
+
+.event-section {
+  background: var(--soft-pink);
+}
+
+.event-card {
+  max-width: 600px;
+  margin: 25px auto;
+  padding: 35px 25px;
+  background: white;
+  border: 1px solid #e8c8d0;
+  border-radius: 10px;
+  box-shadow: 0 10px 30px rgba(100, 29, 53, 0.08);
+}
+
+.event-icon {
+  font-size: 35px;
+  color: var(--gold);
+}
+
+.event-card h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 30px;
+  color: var(--burgundy);
+  margin: 15px 0;
+}
+
+.event-card p {
+  font-size: 12px;
+  line-height: 2;
+  margin-bottom: 5px;
+}
+
+.text-link {
+  display: inline-block;
+  margin-top: 20px;
+  color: var(--burgundy);
+  border-bottom: 1px solid var(--gold);
+  padding-bottom: 5px;
+  text-decoration: none;
+  font-size: 12px;
+}
+
+/* ================================
+   OUR STORY
+================================ */
+
+.story-section {
+  background: #fffaf8;
+}
+
+.story-item {
+  max-width: 650px;
+  margin: 35px auto;
+  padding: 25px;
+  position: relative;
+  text-align: left;
+  border-left: 2px solid var(--gold);
+  background: white;
+  box-shadow: 0 8px 25px rgba(100, 29, 53, 0.06);
+}
+
+.story-item span {
+  color: var(--gold);
+  font-size: 12px;
+  letter-spacing: 3px;
+}
+
+.story-item h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 27px;
+  color: var(--burgundy);
+  margin: 10px 0;
+}
+
+.story-item p {
+  font-size: 12px;
+  line-height: 2;
+  color: #765661;
+}
+
+/* ================================
+   WEDDING GIFT
+================================ */
+
+.gift-section {
+  background: var(--burgundy);
+  padding: 100px 20px;
+  text-align: center;
+  color: white;
+}
+
+.gift-container {
+  max-width: 650px;
   margin: auto;
-  border: 6px solid white;
-  object-fit: cover;
-
-  /* Bayangan bingkai foto */
-  box-shadow:
-    0 10px 25px rgba(90, 30, 50, 0.20),
-    0 20px 40px rgba(90, 30, 50, 0.15);
-}
-.person h3,.event-card h3,.story-item h3,.gift-card h3{font-family:"Cormorant Garamond",serif;font-size:30px;font-weight:500;margin:14px 0 4px}.person p,.event-card p,.story-item p,.gift-section>p{font-size:12px;line-height:1.9}.ampersand{font-family:"Cormorant Garamond",serif;font-size:55px;color:#b88998}.event-section{background:#f1e2e6;max-width:none}.event-card,.gift-card{max-width:420px;margin:22px auto;padding:30px 22px;background:#fffafa;border:1px solid #e6cbd4;box-shadow:0 10px 30px #68283a0c}.event-icon{font-size:27px;color:#b7798c}.event-card h3{margin-top:5px}.text-link{color:#742b45;font-size:11px;text-decoration:underline}.story-item{max-width:500px;margin:30px auto;padding:20px;border-left:1px solid #c99ba9;text-align:left}.story-item span{color:#b7798c;letter-spacing:3px;font-size:11px}.story-item h3{margin:5px 0}.gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;max-width:600px;margin:30px auto}.gallery img{width:100%;height:230px;border-radius:90px 90px 5px 5px}.gallery img:nth-child(even){margin-top:28px}.rsvp-section{background:#f1e2e6;max-width:none}.rsvp-section form{max-width:470px;margin:25px auto;display:grid;gap:12px}.rsvp-section input,.rsvp-section textarea{width:100%;padding:14px;border:1px solid #dfc1cb;background:#fffafa;border-radius:5px;font:12px Poppins;color:#4c2633}.rsvp-section textarea{min-height:100px;resize:vertical}.wish-list{max-width:470px;margin:auto;text-align:left}.wish{background:#fffafa;padding:13px;margin:10px 0;border-radius:5px;font-size:12px}.gift-card{border-radius:8px}.gift-card p{font-size:13px;letter-spacing:1px}.copy-btn{padding:8px 18px}.closing-section{padding-bottom:55px}.topbar{position:sticky;top:0;z-index:5;background:#fffafaeF;display:flex;justify-content:space-between;align-items:center;padding:12px 22px;border-bottom:1px solid #ead8de}.topbar a{font-family:"Cormorant Garamond",serif;color:#742b45;text-decoration:none;font-size:22px}.topbar a span{color:#b88998}.topbar button{border:1px solid #d8b6c1;background:transparent;color:#742b45;border-radius:50%;width:35px;height:35px;font-size:17px}footer{text-align:center;background:#6b263f;color:#f8e9ed;padding:20px;font-size:10px;letter-spacing:1px}@media(min-width:700px){.gallery{grid-template-columns:repeat(4,1fr)}
-.gallery img,.gallery img:nth-child(even){height:250px;margin-top:0}.section{padding-top:95px;padding-bottom:95px}}
-.cover .eyebrow,
-.cover .cover-date,
-.cover .guest-label,
-.cover .cover-note {
-  color: #fff0f4;
 }
 
-.cover .cover-names {
-  color: #ffffff;
+.gift-subtitle {
+  font-size: 11px;
+  letter-spacing: 5px;
+  color: var(--gold);
 }
 
-.cover h2 {
-  color: #ffffff;
+.gift-container h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 43px;
+  margin: 15px 0;
 }
 
-.cover .primary-btn {
-  background: #ffffff;
-  color: #742b45;
+.gift-description {
+  font-size: 12px;
+  line-height: 2;
+  max-width: 500px;
+  margin: 0 auto 35px;
+  color: #f2dfe5;
 }
 
-/* Animasi tulisan saat di-scroll */
-.reveal {
+.gift-card {
+  background: #fffaf8;
+  color: var(--burgundy);
+  border-radius: 12px;
+  padding: 35px 25px;
+  margin: 25px auto;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+}
+
+.gift-card h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 27px;
+  margin-bottom: 15px;
+}
+
+.gift-card h4 {
+  font-size: 20px;
+  letter-spacing: 2px;
+  margin: 15px 0;
+}
+
+.gift-card p {
+  font-size: 12px;
+  line-height: 2;
+}
+
+.gift-card button {
+  background: var(--burgundy);
+  color: white;
+  border: none;
+  border-radius: 25px;
+  padding: 12px 25px;
+  font-size: 11px;
+  margin-top: 20px;
+}
+
+.gift-card button:hover {
+  background: var(--gold);
+}
+
+.gift-icon {
+  font-size: 35px;
+  color: var(--gold);
+  margin-bottom: 10px;
+}
+
+.address-box {
+  background: var(--soft-pink);
+  padding: 20px;
+  border-radius: 8px;
+  margin-top: 20px;
+  text-align: left;
+}
+
+.address-box h4 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 22px;
+  letter-spacing: 0;
+}
+
+.gift-thanks {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 18px;
+  font-style: italic;
+  line-height: 1.8;
+  margin-top: 35px;
+}
+
+/* ================================
+   RSVP / UCAPAN
+================================ */
+
+.rsvp-section {
+  padding: 100px 20px;
+  background: var(--soft-pink);
+}
+
+.rsvp-container {
+  max-width: 650px;
+  margin: auto;
+}
+
+.rsvp-subtitle {
+  color: var(--gold);
+  letter-spacing: 4px;
+  font-size: 11px;
+  text-align: center;
+}
+
+.rsvp-container > h2 {
+  text-align: center;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 43px;
+  color: var(--burgundy);
+  margin: 15px 0;
+}
+
+.rsvp-description {
+  text-align: center;
+  font-size: 12px;
+  line-height: 2;
+  margin-bottom: 35px;
+}
+
+#rsvpForm {
+  background: white;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(100,29,53,0.08);
+}
+
+#rsvpForm > label {
+  display: block;
+  font-size: 12px;
+  font-weight: 500;
+  margin: 20px 0 10px;
+}
+
+#rsvpForm input[type="text"],
+#rsvpForm textarea {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid #e6cbd2;
+  background: #fffaf8;
+  border-radius: 7px;
+  font-family: inherit;
+  font-size: 12px;
+  outline: none;
+}
+
+#rsvpForm input:focus,
+#rsvpForm textarea:focus {
+  border-color: var(--burgundy);
+}
+
+#rsvpForm textarea {
+  height: 120px;
+  resize: vertical;
+}
+
+.attendance-options {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.attendance-card {
+  flex: 1;
+  min-width: 100px;
+  position: relative;
+  cursor: pointer;
+}
+
+.attendance-card input {
+  position: absolute;
   opacity: 0;
-  transform: translateY(40px);
-  transition: all 1s ease;
+}
+
+.attendance-card span {
+  display: block;
+  padding: 13px 8px;
+  text-align: center;
+  border: 1px solid #e6cbd2;
+  border-radius: 7px;
+  font-size: 11px;
+  transition: 0.3s;
+}
+
+.attendance-card input:checked + span {
+  background: var(--burgundy);
+  color: white;
+  border-color: var(--burgundy);
+}
+
+#submitBtn {
+  width: 100%;
+  padding: 14px;
+  margin-top: 25px;
+  border: none;
+  background: var(--burgundy);
+  color: white;
+  border-radius: 25px;
+  font-size: 12px;
+}
+
+#submitBtn:hover {
+  background: var(--gold);
+}
+
+#submitBtn:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.ucapan-list {
+  margin-top: 45px;
+}
+
+.ucapan-list h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 30px;
+  color: var(--burgundy);
+}
+
+#jumlahUcapan {
+  font-size: 11px;
+  margin: 10px 0 20px;
+  color: #98727e;
+}
+
+.ucapan-item {
+  text-align: left;
+  background: white;
+  border-radius: 8px;
+  padding: 20px;
+  margin-bottom: 15px;
+  border-left: 3px solid var(--gold);
+  box-shadow: 0 5px 15px rgba(100,29,53,0.05);
+}
+
+.ucapan-item h4 {
+  color: var(--burgundy);
+  font-size: 13px;
+  margin-bottom: 7px;
+}
+
+.ucapan-item p {
+  font-size: 12px;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+
+.ucapan-item small {
+  display: block;
+  font-size: 10px;
+  color: #a58a92;
+  margin-top: 10px;
+}
+
+/* ================================
+   CLOSING
+================================ */
+
+.closing-section {
+  background: #fffaf8;
+  padding: 100px 25px;
+}
+
+.closing-section > p:not(.eyebrow) {
+  max-width: 550px;
+  margin: 20px auto;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 18px;
+  line-height: 1.8;
+}
+
+/* ================================
+   FOOTER
+================================ */
+
+footer {
+  width: 100%;
+  min-height: 75px;
+  padding: 25px 15px;
+  background: var(--dark-burgundy);
+  color: #f2dce3;
+  text-align: center;
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+
+
+/* ================================
+   SCROLL REVEAL
+================================ */
+
+.reveal {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.9s ease,
+              transform 0.9s ease;
+}
+
+.reveal.reveal-hidden {
+  opacity: 0;
+  transform: translateY(35px);
 }
 
 .reveal.active {
@@ -78,71 +935,183 @@
   transform: translateY(0);
 }
 
-/* Animasi saat link pertama kali dibuka */
-@keyframes munculDariAtas {
-  0% {
-    opacity: 0;
-    transform: translateY(-70px);
+
+/* ================================
+   RESPONSIVE HP
+================================ */
+
+@media (max-width: 600px) {
+
+  .section {
+    padding: 75px 18px;
   }
 
-  100% {
+  .cover-names {
+    font-size: 60px;
+  }
+
+  .hero-image {
+    width: 78%;
+    height: 340px;
+  }
+
+  .script-title {
+    font-size: 58px;
+  }
+
+  .quote-section h2 {
+    font-size: 27px;
+  }
+
+  .person img {
+    width: 210px;
+    height: 270px;
+  }
+
+  .countdown-section {
+    padding: 80px 15px;
+    background-attachment: scroll;
+  }
+
+  .countdown-box {
+    gap: 8px;
+  }
+
+  .countdown-item {
+    width: 70px;
+    height: 85px;
+  }
+
+  .countdown-item span {
+    font-size: 29px;
+  }
+
+  .countdown-content h2 {
+    font-size: 30px;
+  }
+
+  .gift-container h2,
+  .rsvp-container > h2 {
+    font-size: 36px;
+  }
+
+  #rsvpForm {
+    padding: 20px;
+  }
+
+  .attendance-options {
+    flex-direction: column;
+  }
+
+  .attendance-card {
+    width: 100%;
+  }
+
+  .story-item {
+    padding: 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+
+/* =================================
+   ALL TEXT SCROLL ANIMATION
+================================= */
+
+.text-animate {
+  opacity: 0;
+  transform: translateY(45px);
+
+  transition:
+    opacity 1s ease,
+    transform 1s ease;
+}
+
+.text-animate.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Menghindari animasi bertumpuk */
+.text-animate {
+  will-change: opacity, transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .text-animate {
     opacity: 1;
-    transform: translateY(0);
+    transform: none;
+    transition: none;
   }
 }
 
-#cover > * {
-  animation: munculDariAtas 1.3s ease both;
+/* =================================
+   ANIMASI SEMUA FOTO
+================================= */
+
+.image-animate {
+  opacity: 0;
+  transform: translateY(60px) scale(0.96);
+
+  transition:
+    opacity 1.2s ease,
+    transform 1.2s ease;
 }
 
-#cover > *:nth-child(1) {
-  animation-delay: 0.2s;
+.image-animate.show {
+  opacity: 1;
+  transform: translateY(0) scale(1);
 }
 
-#cover > *:nth-child(2) {
-  animation-delay: 0.4s;
-}
-
-#cover > *:nth-child(3) {
-  animation-delay: 0.6s;
-}
-
-#cover > *:nth-child(4) {
-  animation-delay: 0.8s;
-}
-
-#cover > *:nth-child(5) {
-  animation-delay: 1s;
-}
-
-/* Animasi halaman awal */
-@keyframes munculDariAtas {
-  from {
-    opacity: 0;
-    transform: translateY(-60px);
-  }
-  to {
+/* Menghormati pengaturan aksesibilitas */
+@media (prefers-reduced-motion: reduce) {
+  .image-animate {
     opacity: 1;
-    transform: translateY(0);
+    transform: none;
+    transition: none;
   }
 }
-
-#cover > * {
-  animation: munculDariAtas 1.2s ease both;
-}
-
-/* Animasi halaman isi undangan */
-@keyframes bukaUndangan {
-  from {
+/* Animasi teks turun dari atas */
+.cover h1,
+.cover h2,
+.cover p,
+.cover small,
+.cover button {
     opacity: 0;
-    transform: translateY(-50px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+    transform: translateY(-40px);
+    animation: turunTeks 1s ease forwards;
 }
 
-#invitation > * {
-  animation: bukaUndangan 1.2s ease both;
+.cover h1 {
+    animation-delay: 0.2s;
+}
+
+.cover h2 {
+    animation-delay: 0.4s;
+}
+
+.cover p {
+    animation-delay: 0.6s;
+}
+
+.cover small {
+    animation-delay: 0.8s;
+}
+
+.cover button {
+    animation-delay: 1s;
+}
+
+@keyframes turunTeks {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
